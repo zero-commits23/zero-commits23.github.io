@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>Проект виртуальной выставки</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-troika-text/dist/aframe-troika-text.min.js"></script>
     <style>
         body { margin: 0; font-family: monospace; }
         #ui {
@@ -60,9 +61,9 @@
         <a-plane position="-6 3 0" rotation="0 90 0" width="12" height="6" color="#242424"></a-plane> <!-- Left Wall -->
         <a-plane position="6 3 0" rotation="0 -90 0" width="12" height="6" color="#242424"></a-plane>  <!-- Right Wall -->
 
-        <a-text id="floating-desc" value="Добро пожаловать в галерею\nНажмите на любую картину или объект, чтобы прочитать описание." 
-                position="0 4.8 -5.9" align="center" width="4.5" color="#ffffff" font="monoid">
-        </a-text>
+        <a-troika-text id="floating-desc" value="Добро пожаловать в галерею\nНажмите на любую картину или объект, чтобы прочитать описание."
+                position="0 4.8 -5.9" align="center" width="4.5" color="#ffffff" >
+        </a-troika-text>
 
         <!-- BACK WALL PICTURES -->
         <a-entity class="interactive" dynamic-image="src: ./data/dantes-hell.jpg; height: 2" position="-3 2.8 -5.9"
