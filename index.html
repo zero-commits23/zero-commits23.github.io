@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>Virtual Exhibition Project</title>
+    <title>Проект виртуальной выставки</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <style>
         body { margin: 0; font-family: monospace; }
@@ -38,7 +38,7 @@
     </script>
 </head>
 <body>
-    <div id="ui">Look at paintings or objects to inspect descriptions. Press 'E' to pick up or drop items.</div>
+    <div id="ui">Наведите взгляд на картины или объекты, чтобы изучить описания. Нажмите «E», чтобы взять или бросить предмет.</div>
     <a-scene>
         <!-- Asset Management -->
         <a-assets>
@@ -60,32 +60,32 @@
         <a-plane position="-6 3 0" rotation="0 90 0" width="12" height="6" color="#242424"></a-plane> <!-- Left Wall -->
         <a-plane position="6 3 0" rotation="0 -90 0" width="12" height="6" color="#242424"></a-plane>  <!-- Right Wall -->
 
-        <a-text id="floating-desc" value="Welcome to the Gallery\nClick any painting or object to read its description." 
+        <a-text id="floating-desc" value="Добро пожаловать в галерею\nНажмите на любую картину или объект, чтобы прочитать описание." 
                 position="0 4.8 -5.9" align="center" width="4.5" color="#ffffff" font="monoid">
         </a-text>
 
         <!-- BACK WALL PICTURES -->
         <a-entity class="interactive" dynamic-image="src: ./data/dantes-hell.jpg; height: 2" position="-3 2.8 -5.9"
-                  onclick="updateDescription('Artwork 1: Dante\'s Hell\nClassic dark illustration.')">
+                  onclick="updateDescription('Работа 1: Ад Данте\nКлассическая мрачная иллюстрация.')">
         </a-entity>
         <a-entity class="interactive" dynamic-image="src: ./data/garden-of-earthly-delights.jpg; height: 2" position="3 2.8 -5.9"
-                  onclick="updateDescription('Artwork 2: Garden of Earthly Delights\nHieronymus Bosch triptych detail.')">
+                  onclick="updateDescription('Работа 2: Сад земных наслаждений\nФрагмент триптиха Иеронима Босха.')">
         </a-entity>
 
         <!-- LEFT WALL PICTURES -->
         <a-entity class="interactive" dynamic-image="src: ./data/giger.jpg; height: 2" position="-5.9 2.8 -2" rotation="0 90 0"
-                  onclick="updateDescription('Artwork 3: H.R. Giger Study\nBio-mechanical expressionism.')">
+                  onclick="updateDescription('Работа 3: Этюд Х. Р. Гигера\nБиомеханический экспрессионизм.')">
         </a-entity>
         <a-entity class="interactive" dynamic-image="src: ./data/giger-2.jpg; height: 2" position="-5.9 2.8 2" rotation="0 90 0"
-                  onclick="updateDescription('Artwork 4: Left Wing Gallery\nSurrealist composition study.')">
+                  onclick="updateDescription('Работа 4: Галерея левого крыла\nСюрреалистический композиционный этюд.')">
         </a-entity>
 
         <!-- RIGHT WALL PICTURES -->
         <a-entity class="interactive" dynamic-image="src: ./data/colani-1.png; height: 2" position="5.9 2.8 -2" rotation="0 -90 0"
-                  onclick="updateDescription('Artwork 5: Luigi Colani Sport car Concept\nAerodynamic industrial design.')">
+                  onclick="updateDescription('Работа 5: Концепт спорткара Луиджи Колани\nАэродинамический промышленный дизайн.')">
         </a-entity>
         <a-entity class="interactive" dynamic-image="src: ./data/colani-chair.jpg; height: 2" position="5.9 2.8 2" rotation="0 -90 0"
-                  onclick="updateDescription('Artwork 6: Luigi Colani chair Concept')">
+                  onclick="updateDescription('Работа 6: Концепт стула Луиджи Колани')">
         </a-entity>
 
         <!-- Display Shelf (Top surface is at Y = 1.05) -->
@@ -93,12 +93,12 @@
 
         <!-- Multiple Pickable 3D Models (Added 'interactive' class so cursor can click them for descriptions) -->
         <a-gltf-model class="pickable interactive" id="skull" src="#skull-model" position="-0.5 1.5 -3" scale="0.5 0.5 0.5"
-            onclick="updateDescription('Artifact: Human Skull\nA basic specimen, recently cataloged.')"></a-gltf-model>
+            onclick="updateDescription('Артефакт: Человеческий череп\nБазовый образец, недавно внесенный в каталог.')"></a-gltf-model>
         <a-gltf-model class="pickable interactive" id="magazine" src="#magazine-model" position="0.5 1.5 -3" scale="0.5 0.5 0.5"
-            onclick="updateDescription('Artifact: Magazine\nStandard firearm magazine, currently empty.')"></a-gltf-model>
+            onclick="updateDescription('Артефакт: Магазин\nСтандартный оружейный магазин, в данный момент пуст.')"></a-gltf-model>
         <a-gltf-model class="pickable interactive" id="tractor" src="#tractor-model" rotation="0 -45 0" 
             position="2 -0.15 2" scale="0.2 0.2 0.2"
-            onclick="updateDescription('Artifact: Brown D25 Tractor\nAn industrial anomaly featured in an art exhibition.')"></a-gltf-model>
+            onclick="updateDescription('Артефакт: Коричневый трактор D25\nПромышленная аномалия, представленная на художественной выставке.')"></a-gltf-model>
     </a-scene>
 
     <script>
@@ -111,7 +111,7 @@
             document.getElementById('floating-desc').setAttribute('value', text);
         }
 
-        // Half-Life style 'E' key interaction system
+        // Object interation & Physics
         window.addEventListener('keydown', (e) => {
             if (e.key.toLowerCase() === 'e') {
                 const camPos = camera.object3D.position;
@@ -134,16 +134,16 @@
                     if (closest) {
                         heldObject = closest;
                         heldObject.dataset.isFalling = "false";
-                        ui.innerText = "Object picked up! Press 'E' to drop it.";
+                        ui.innerText = "Предмет взят! Нажмите «E», чтобы бросить его.";
                         
                         camera.object3D.attach(heldObject.object3D);
                         heldObject.object3D.position.set(0, -0.2, -1.2);
                         heldObject.object3D.rotation.set(0, 0, 0);
                     } else {
-                        ui.innerText = "No object close enough to pick up!";
+                        ui.innerText = "Рядом нет предмета, который можно взять!";
                     }
                 } else {
-                    ui.innerText = "Object dropped.";
+                    ui.innerText = "Предмет брошен.";
                     const scene = document.querySelector('a-scene');
                     const worldPos = new THREE.Vector3();
                     heldObject.object3D.getWorldPosition(worldPos);
@@ -186,11 +186,9 @@
                     
                     // Determine target surface height
                     const overShelf = (pos.x >= -1.0 && pos.x <= 1.0 && pos.z >= -3.4 && pos.z <= -2.6);
-                    const overBasket = (pos.x >= 1.6 && pos.x <= 2.4 && pos.z >= -3.4 && pos.z <= -2.6);
 
                     let targetSurfaceY = 0.0; // Floor level
                     if (overShelf) targetSurfaceY = 1.05; // Top of shelf
-                    if (overBasket) targetSurfaceY = 0.6;  // Top of basket
 
                     // Compute precise bounding box bottom in world space
                     const bbox = new THREE.Box3().setFromObject(obj.object3D);
